@@ -29,13 +29,13 @@ nav{display:flex;align-items:center;gap:20px;height:74px;position:relative;z-ind
 nav .links{margin-left:auto;display:flex;gap:24px;font-size:15px;color:var(--mute)}
 nav .links a{text-decoration:none}
 .scene{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:48px;align-items:center;padding-top:36px}
-h1{font-size:clamp(40px,5vw,66px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
-.lede{color:#dccfe2;margin:0 0 24px}
+h1{font-size:clamp(40px,5vw,66px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.lede{color:#dccfe2;margin:0 0 24px;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--vio);color:#fff;text-decoration:none;font-weight:600;padding:15px 22px;border-radius:14px}
 .btn:hover{background:#8a55f5}
 .btn:focus-visible,.plat a:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 .btn svg{width:20px;height:20px}
-.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0;text-wrap:pretty}
 .more{display:flex;gap:16px;font-size:14.5px;margin-top:6px}
 .more a{color:var(--lamp);font-weight:600}
 .tv{position:relative;border-radius:10px;border:9px solid #070509;background:#070509;box-shadow:0 0 0 1px #3a2e44,0 40px 90px -10px rgba(0,0,0,.7),0 0 120px -20px rgba(157,107,255,.35)}
@@ -66,7 +66,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;line-height:1.06;marg
 .three figcaption{margin-top:12px;font-weight:600}
 .three figcaption span{display:block;color:var(--mute);font-weight:400;font-size:15px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding-block:56px 80px}
-.feats div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px}
+.feats div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-content:start;align-items:start}
 .feats svg{width:24px;height:24px;color:var(--lamp)}
 .feats p{grid-column:2;margin:0;color:var(--mute);font-size:15.5px}
 .get{background:#191220;padding-block:72px 88px}
