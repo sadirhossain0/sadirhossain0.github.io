@@ -28,14 +28,14 @@ nav{display:flex;align-items:center;gap:20px;height:72px}
 .brand img{width:32px;height:32px;border-radius:9px}
 nav .links{margin-left:auto;display:flex;gap:22px;font-size:15.5px}
 nav .links a{text-decoration:none}
-h1{font-size:clamp(40px,5.2vw,68px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:600}
-h2{font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}
-.lede{font-size:19px;color:var(--mute);margin:0 0 26px;max-width:31em}
+h1{font-size:clamp(40px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:600;text-wrap:balance}
+.lede{font-size:19px;color:var(--mute);margin:0 0 26px;max-width:31em;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--b2);color:#fff;text-decoration:none;font-weight:600;padding:16px 24px;border-radius:16px}
 .btn:hover{background:var(--b1)}
 .btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .btn svg{width:20px;height:20px}
-.note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:30em}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:30em;text-wrap:pretty}
 .more{display:flex;gap:18px;font-size:14.5px;margin-top:6px}
 .more a{color:var(--b2);font-weight:600}
 .shot{border-radius:18px;overflow:hidden;background:#0f1115;box-shadow:0 24px 50px -30px rgba(15,27,42,.55)}
@@ -62,7 +62,7 @@ h2{font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.02em;margi
 ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.ticks li{display:flex;gap:10px;font-size:16px}
 ul.ticks svg{width:20px;height:20px;color:var(--b1);flex:none;margin-top:3px}
-.drop{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--b2);background:var(--pale);border-radius:999px;padding:5px 12px;margin-bottom:12px;opacity:.35;transition:opacity .4s}
+.drop{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--b2);background:var(--pale);border-radius:999px;padding:5px 12px;margin-bottom:12px;opacity:.7;transition:opacity .4s}
 .got .drop{opacity:1}
 /* ---- shared ---- */
 .get{background:var(--b2);color:#fff;padding-block:64px 72px;position:relative;z-index:1}
@@ -170,7 +170,7 @@ function buildA(){
   plane.style.margin = narrow ? '-22px 0 0 -22px' : '';
   A.querySelectorAll('[data-stop]').forEach((el,i) => {
     const r = el.getBoundingClientRect(), y = r.top + scrollY - top;
-    if (el.dataset.stop === '0') pts.push({x: narrow ? r.left + r.width*.3 : r.left + r.width*.38, y: y + r.height*.22, k:'photo'});
+    if (el.dataset.stop === '0') pts.push({x: narrow ? r.left + r.width*.3 : r.left + r.width*.2, y: y + r.height*.3, k:'photo'});
     else if (el.dataset.stop === 'end') pts.push({x: narrow ? W - 34 : W*.5, y: y + 30, k:'end'});
     else { const pic = el.querySelector('.shot').getBoundingClientRect(); const left = pic.left < W/2; pts.push({x: narrow ? W - 34 : left ? pic.right - 30 : pic.left + 30, y: pic.top + scrollY - top + 24, k: el.dataset.stop, el}); }
   });
