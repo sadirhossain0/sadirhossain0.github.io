@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nimbus TV: your movies and shows</title>
+<meta name="description" content="Nimbus TV keeps your video library in your own Telegram and plays it on your TV, phone and computer. Free for Android TV, Android, Windows, Mac, LG and the web.">
+<link rel="icon" href="../assets/tv-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: an evening in
+   MOTION scrolling down turns the lamp off and the TV on: movie night
+   IDEA a living room at night: the app on the TV, a lamp on, the phone left on the sideboard
+   PICTURE a drawn room: aubergine wall, lamp glow, a wall-mounted TV showing Home, a wooden sideboard with the phone on it
+   COLOUR wall #1d1424, floor #120d16, walnut #6b4430, lamp #ffcf8a, the app's violet #9d6bff for actions
+   TYPE Figtree 800 + Figtree
+   LAYOUT words left on the wall, TV right, sideboard across the bottom; phone: words, then the TV over the sideboard */
+:root{color-scheme:dark;--wall:#1d1424;--floor:#120d16;--wood:#6b4430;--wood2:#553524;--lamp:#ffcf8a;--ink:#f6f1f8;--mute:#b7aac0;--line:#2e2236;--vio:#9d6bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.room{position:relative;background:radial-gradient(60% 70% at 72% 38%,rgba(255,207,138,.16),transparent 70%),linear-gradient(180deg,#22182a,var(--wall) 60%);overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--floor)}
+nav{display:flex;align-items:center;gap:20px;height:74px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:24px;font-size:15px;color:var(--mute)}
+nav .links a{text-decoration:none}
+.scene{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:48px;align-items:center;padding-top:36px}
+h1{font-size:clamp(40px,5vw,66px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+.lede{color:#dccfe2;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--vio);color:#fff;text-decoration:none;font-weight:600;padding:15px 22px;border-radius:14px}
+.btn:hover{background:#8a55f5}
+.btn:focus-visible,.plat a:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.more{display:flex;gap:16px;font-size:14.5px;margin-top:6px}
+.more a{color:var(--lamp);font-weight:600}
+.tv{position:relative;border-radius:10px;border:9px solid #070509;background:#070509;box-shadow:0 0 0 1px #3a2e44,0 40px 90px -10px rgba(0,0,0,.7),0 0 120px -20px rgba(157,107,255,.35)}
+.tv img{display:block;width:100%;border-radius:2px}
+/* movie night: --p goes 0 → 1 as you scroll the first part of the page (set by the script) */
+.room{--p:0;--on:0}
+.lampglow{position:absolute;z-index:0;pointer-events:none;inset:0;background:radial-gradient(42% 60% at var(--lx,40%) 34%,rgba(255,207,138,.34),rgba(255,207,138,.1) 45%,transparent 72%);opacity:calc(1 - var(--p))}
+.dark{position:absolute;z-index:1;pointer-events:none;inset:0;background:#07040a;opacity:calc(var(--p) * .72)}
+nav{z-index:3}.scene{z-index:2}.base{z-index:2;filter:brightness(calc(1 - var(--p) * .55))}
+.lamp{position:absolute;z-index:0;bottom:70px;left:var(--lx,40%);width:70px;margin-left:-35px;height:min(62%,520px)}
+.lamp .shade{fill:color-mix(in srgb,#ffd98f calc(100% - var(--p) * 75%),#3a2e40)}
+.tv::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:40px;background:radial-gradient(closest-side,rgba(157,107,255,.55),rgba(90,140,255,.25) 55%,transparent);opacity:calc(var(--on) * (.35 + var(--p) * .65));filter:blur(8px)}
+.tv .off{position:absolute;inset:0;background:#0b0910;border-radius:2px;opacity:calc(1 - var(--on));transition:opacity .08s}
+.spill{position:absolute;z-index:1;pointer-events:none;left:0;right:0;bottom:0;height:160px;background:radial-gradient(50% 100% at 68% 100%,rgba(140,110,255,.35),transparent 70%);opacity:calc(var(--on) * var(--p))}
+.base{position:relative;z-index:1;margin-top:58px}
+.sideboard{position:relative;height:110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--wood2);border-radius:6px 6px 0 0;padding:6px;box-shadow:0 -2px 0 #7d5139 inset}
+.sideboard i{background:linear-gradient(180deg,var(--wood),#5d3a28);border-radius:3px;position:relative}
+.sideboard i::after{content:"";position:absolute;left:50%;top:16px;width:34px;height:4px;margin-left:-17px;border-radius:2px;background:#3d2619}
+.phone{position:absolute;right:16%;bottom:calc(100% - 2px);transform-origin:bottom center;width:120px;border-radius:18px;border:5px solid #070509;overflow:hidden;transform:rotate(-4deg);box-shadow:0 20px 30px -10px rgba(0,0,0,.7)}
+.phone img{display:block;width:100%}
+.plant{position:absolute;right:2%;bottom:calc(100% - 2px);width:90px}
+.screens{padding-block:84px 40px}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;line-height:1.06;margin:0 0 12px;font-weight:800}
+.screens .sub{color:var(--mute);margin:0 0 36px;max-width:40em}
+.three{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr) minmax(0,1.2fr);gap:28px;align-items:end}
+.three figure{margin:0}
+.three img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.three figcaption{margin-top:12px;font-weight:600}
+.three figcaption span{display:block;color:var(--mute);font-weight:400;font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding-block:56px 80px}
+.feats div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px}
+.feats svg{width:24px;height:24px;color:var(--lamp)}
+.feats p{grid-column:2;margin:0;color:var(--mute);font-size:15.5px}
+.get{background:#191220;padding-block:72px 88px}
+.get .sub{color:var(--mute);margin:0 0 26px}
+.plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plat{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.plat svg{width:28px;height:28px}
+.plat b{font-size:17px;margin-top:8px}
+.plat span{color:var(--mute);font-size:14px;flex:1}
+.plat .go{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.plat .go a{border:1px solid #4a3a55;border-radius:10px;padding:9px 13px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.plat.is-you{background:#251a2e;border-color:var(--vio)}
+.plat.is-you .go a:first-child{background:var(--vio);border-color:var(--vio);color:#fff}
+.you{display:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--lamp)}
+.is-you .you{display:block}
+.after{color:var(--mute);font-size:14px;margin-top:20px}
+.after a{color:var(--lamp)}
+footer{padding-block:28px 40px;color:var(--mute);font-size:13.5px}
+footer p{margin:0 0 6px}
+@media (max-width:1000px){.plats{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  nav .links a:not(:last-child){display:none}
+  .scene{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:12px}
+  .plant,.lamp,.phone{display:none}
+  .room{--lx:20%}
+  .base{margin-top:26px}.sideboard{height:70px}
+  .phone{width:78px;border-width:4px;border-radius:12px}
+  .three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .three figure:first-child{grid-column:1/-1}
+  .btn{width:100%;justify-content:center}
+}
+@media (max-width:600px){.feats,.plats{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-app="tv">
+<section class="room" id="room">
+  <div class="lampglow" aria-hidden="true"></div>
+  <svg class="lamp" viewBox="0 0 70 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="33" y="40" width="4" height="474" fill="#120c16"/><ellipse cx="35" cy="514" rx="24" ry="6" fill="#120c16"/><path class="shade" d="M4 70 17 24h36l13 46z"/></svg>
+  <div class="dark" aria-hidden="true"></div>
+  <div class="spill" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav><a class="brand" href="#"><img src="../assets/tv-icon.svg" alt="">Nimbus TV</a><div class="links"><a href="#features">Features</a><a href="https://github.com/sadirhossain0/nimbus-tv">GitHub</a><a href="#download">Download</a></div></nav>
+    <div class="scene">
+      <div>
+        <h1>Your movies and shows, on every screen.</h1>
+        <p class="lede">Nimbus TV keeps your video library in your own Telegram and plays it on your TV, phone and computer, with posters, episode info and cast from TMDB.</p>
+        <a class="btn" data-dl="auto" href="https://github.com/sadirhossain0/nimbus-tv/releases/latest"><svg><use href="../icons.svg#arrow"/></svg><span data-label>Download Nimbus TV</span></a>
+        <p class="note" data-note></p>
+        <div class="more"><a href="#" data-alt hidden></a><a href="#download">Other platforms</a></div>
+      </div>
+      <div class="tv">
+        <img src="../assets/tv-home.jpg" alt="Nimbus TV's Home on a television"><div class="off" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="base">
+      <div class="sideboard" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="phone"><img src="../assets/tv-phone-home.jpg" alt="Nimbus TV on a phone"></div>
+  <svg class="plant" viewBox="0 0 90 120" aria-hidden="true"><path d="M45 70C30 40 10 40 4 30c18 0 34 12 41 40zM45 70C55 35 75 25 86 22c-6 20-26 30-41 48zM45 74C40 45 44 20 52 4c6 22 0 48-7 70z" fill="#3f6b4e"/><path d="M45 70C38 52 26 46 18 44c10 6 20 14 27 26z" fill="#2f5440"/><path d="M26 76h38l-5 42H31z" fill="#c9a27a"/></svg>
+    </div>
+  </div>
+</section>
+<main>
+  <section class="wrap screens" id="features">
+    <h2>The same library on every screen.</h2>
+    <p class="sub">Sign in on the TV, your phone and your computer. Each shows your movies and shows with their posters and info, and remembers where you stopped.</p>
+    <div class="three">
+      <figure><img src="../assets/tv-title-sintel.jpg" alt="A film's page on the TV" loading="lazy"><figcaption>On the TV<span>Made for the remote, on Android TV, Google TV and LG.</span></figcaption></figure>
+      <figure><img src="../assets/tv-phone-peek.jpg" alt="A film's details on a phone" loading="lazy"><figcaption>On your phone<span>Tap a poster for the gist.</span></figcaption></figure>
+      <figure><img src="../assets/tv-movies.jpg" alt="All movies on a computer" loading="lazy"><figcaption>On your computer<span>Windows, Mac or the browser.</span></figcaption></figure>
+    </div>
+    <div class="feats">
+      <div><svg><use href="../icons.svg#sort"/></svg><b>Sorted for you</b><p>Add a file and it finds the film or episode, with poster, plot and cast.</p></div>
+      <div><svg><use href="../icons.svg#skip"/></svg><b>Skip intro and credits</b><p>Found by themselves, next episode ready.</p></div>
+      <div><svg><use href="../icons.svg#subs"/></svg><b>Languages per show</b><p>Audio and subtitles remembered for each show.</p></div>
+      <div><svg><use href="../icons.svg#subs"/></svg><b>Subtitles on time</b><p>Nudge them earlier or later; the fix is kept.</p></div>
+      <div><svg><use href="../icons.svg#moon"/></svg><b>Night mode and clear voices</b><p>For watching late without waking anyone.</p></div>
+      <div><svg><use href="../icons.svg#offline"/></svg><b>Downloads</b><p>Keep movies and episodes for offline.</p></div>
+    </div>
+  </section>
+  <section class="get" id="download">
+    <div class="wrap">
+      <h2>Get Nimbus TV</h2>
+      <p class="sub">Free. Sign in once with your Telegram account on each screen.</p>
+      <div class="plats">
+        <div class="plat" data-os="android"><svg><use href="../icons.svg#android"/></svg><b>Android TV &amp; Android</b><span>Google TV, Android TV and phones. Plays HEVC and MKV.</span><em class="you">This device</em><div class="go"><a data-dl="android" href="#">Download APK</a></div></div>
+        <div class="plat" data-os="windows"><svg><use href="../icons.svg#windows"/></svg><b>Windows</b><span>Windows 10 and 11</span><em class="you">This device</em><div class="go"><a data-dl="windows" href="#">Download</a></div></div>
+        <div class="plat" data-os="mac"><svg><use href="../icons.svg#apple"/></svg><b>Mac</b><span>Apple silicon or Intel</span><em class="you">This device</em><div class="go"><a data-dl="mac" href="#">Apple silicon</a><a data-dl="mac-intel" href="#">Intel</a></div></div>
+        <div class="plat" data-os="linux"><svg><use href="../icons.svg#globe"/></svg><b>Linux</b><span>AppImage, or .deb for Ubuntu and Debian</span><em class="you">This device</em><div class="go"><a data-dl="linux" href="#">Download AppImage</a></div></div>
+        <div class="plat" data-os="webos"><svg><use href="../icons.svg#tv"/></svg><b>LG TV</b><span>webOS, in Developer Mode. Experimental.</span><em class="you">This device</em><div class="go"><a data-dl="webos" href="#">Download .ipk</a></div></div>
+        <div class="plat" data-os="web"><svg><use href="../icons.svg#globe"/></svg><b>Web app</b><span>iPhone, iPad, any browser</span><em class="you">This device</em><div class="go"><a data-dl="web" href="https://sadirhossain0.github.io/nimbus-tv/">Open</a></div></div>
+      </div>
+      <p class="after">Version <span data-ver>1.6.0</span>. <a href="https://github.com/sadirhossain0/nimbus-tv/releases">Release notes and older versions</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>Nimbus TV is free and isn't affiliated with Telegram. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p>For files and photos, see <a href="../">Nimbus</a>. Films shown are Blender Foundation open movies (CC BY). <a href="https://github.com/sadirhossain0/nimbus-tv">github.com/sadirhossain0/nimbus-tv</a></p>
+</div></footer>
+<script src="../download.js"></script>
+<script>
+// Movie night: the TV switches on as the page opens; scrolling turns the lamp off and darkens the room.
+{
+  const room = document.getElementById('room'), tv = room.querySelector('.tv');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (t) => t * t * (3 - 2 * t);
+  let queued = false;
+  function place() {
+    // the lamp stands in the gap between the words and the TV
+    const r = room.getBoundingClientRect(), t = tv.getBoundingClientRect();
+    room.style.setProperty('--lx', `${((t.left - r.left - 34) / r.width) * 100}%`);
+  }
+  function frame() {
+    queued = false;
+    const p = reduce.matches ? 1 : ease(clamp(scrollY / Math.min(room.offsetHeight * 0.35, innerHeight * 0.4)));
+    room.style.setProperty('--p', p.toFixed(3));
+  }
+  const go = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('resize', () => { place(); go(); });
+  reduce.addEventListener?.('change', go);
+  place(); frame();
+  // switch the TV on with a short flicker, so the screen is never left blank
+  const t0 = performance.now(), dur = reduce.matches ? 0 : 900, delay = reduce.matches ? 0 : 350;
+  (function flick(now) {
+    const k = dur ? clamp((now - t0 - delay) / dur) : 1;
+    const on = k >= 1 ? 1 : k > 0 ? (Math.sin(k * 38) > 0.15 ? k : k * 0.25) : 0;
+    room.style.setProperty('--on', on.toFixed(3));
+    if (k < 1) requestAnimationFrame(flick);
+  })(t0);
+}
+</script>
+</body>
+</html>
