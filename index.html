@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nimbus: your cloud drive in Telegram</title>
 <meta name="description" content="Nimbus keeps your files, photos and videos in your own Telegram account and gives you a real drive for them. Free for Android, Windows, Mac, Linux and the web.">
 <meta property="og:title" content="Nimbus: your cloud drive in Telegram">
@@ -11,224 +11,234 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/nimbus-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a product page, calm and confident
-   IDEA an Apple-style product page: the real app, shown in real device frames
-   PICTURE the desktop app in a window with the phone app in front of it
-   COLOUR white ground, near-black ink, Nimbus blue for actions, one deep night band for photos
-   TYPE Inter Tight 700 + Inter
-   LAYOUT title across the top, devices full width beneath; phone: title, devices, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0b0f);--ink:light-dark(#0b0c10,#f2f3f7);--soft:light-dark(#5b6070,#9aa1b2);--line:light-dark(#e6e8ee,#22252e);--tint:light-dark(#f4f6fb,#12141a);--blue:#2f6df6;--blue-ink:#fff;--night:#0b0d13;--night-ink:#eef1f8;--night-soft:#9aa3b8}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE quiet and confident, a product at night
+   IDEA an upload in progress: your folders rising into the cloud
+   PICTURE a big glowing cloud with coloured folders floating up into it
+   COLOUR ink-blue night, Nimbus blue light, the app's folder colours as the only extra hues
+   TYPE Inter Tight 800 + Inter, mono only for the scrambled vault file
+   LAYOUT title over the scene, a bento grid, a sideways screen strip, download list */
+:root{color-scheme:dark;--bg:#060810;--ink:#eef2fb;--soft:#98a2bb;--line:#1b2133;--card:#0c1020;--blue:#4b84ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6.4vw,76px);max-width:14ch}
-h2{font-size:clamp(32px,4.2vw,52px);max-width:16ch}
-h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.band{padding-block:clamp(56px,8vw,120px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px "Inter Tight",sans-serif;text-decoration:none}
-.logo svg{width:30px;height:30px}
-nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
-nav .links a{text-decoration:none;color:var(--soft)}
-nav .links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.primary{background:var(--blue);color:var(--blue-ink)}
-.primary:hover{background:#255ee0}
-.quiet{color:var(--blue);text-decoration:none;font-weight:500}
-.quiet:hover{text-decoration:underline}
-nav .btn{height:36px;padding:0 16px;font-size:14px}
-.hero{padding-top:clamp(48px,7vw,96px);text-align:left;background:radial-gradient(60% 45% at 72% 78%,color-mix(in srgb,#ff9a62 16%,transparent),transparent 70%),radial-gradient(55% 45% at 30% 70%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%)}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:34em}
-.ctas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:28px}
-.small{font-size:14px;color:var(--soft);margin-top:14px}
-.stage{position:relative;margin-top:clamp(40px,6vw,72px);perspective:1600px;padding-bottom:calc(9% + 64px)}
-.window{border-radius:14px;overflow:hidden;background:#15171d;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(10,20,50,.35),0 0 0 1px rgba(10,12,20,.12);transform-origin:50% 0;will-change:transform}
-.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1d2027}
-.bar i{width:11px;height:11px;border-radius:50%;background:#3a3e48}
-.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
-.window img{display:block;width:100%;height:auto}
-.phone{position:absolute;right:3%;bottom:0;width:clamp(150px,21%,270px);border-radius:16%/7.5%;padding:2.2%;background:#0c0d10;box-shadow:0 0 0 1.5px #2c2f37,0 30px 60px -20px rgba(10,20,50,.45);will-change:transform}
-.phone .screen{position:relative;border-radius:13%/6%;overflow:hidden;aspect-ratio:390/844;background:#111318}
-.phone .screen::before{content:"";position:absolute;z-index:2;top:1.6%;left:50%;width:27%;height:3.4%;transform:translateX(-50%);background:#000;border-radius:99px}
-.phone img{display:block;width:100%}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts div{padding:28px 24px 28px 0}
-.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
-.facts b{display:block;font:700 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
-.facts span{color:var(--soft);font-size:15px}
-.night{background:var(--night);color:var(--night-ink)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.night .lede,.night li span{color:var(--night-soft)}
-.list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px}
-.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
-.list svg{width:24px;height:24px;margin-top:2px;color:var(--blue)}
-.night .list svg{color:#8fb3ff}
-.list b{display:block;font-weight:600}
-.list span{color:var(--soft);font-size:16px}
-.tall{justify-self:center;width:min(320px,80%);position:relative}
-.tall .screen{aspect-ratio:390/780}
-.tall img{animation:scrollshot 38s ease-in-out infinite alternate}
-@keyframes scrollshot{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + 100cqh))}}
-.tall .screen{container-type:size}
-.tall{isolation:isolate}
-.tall::after{content:"";position:absolute;inset:-18% -30%;z-index:-1;background:radial-gradient(40% 35% at 30% 30%,rgba(255,150,80,.32),transparent 70%),radial-gradient(40% 35% at 70% 70%,rgba(40,170,190,.30),transparent 70%),radial-gradient(35% 30% at 70% 25%,rgba(150,110,255,.22),transparent 70%)}
-.night h2{text-wrap:balance}
-.facts b{color:var(--ink)}
-.tour-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
-.tab{appearance:none;border:0;background:none;color:var(--soft);font:600 15px Inter,sans-serif;height:40px;padding:0 18px;border-radius:999px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.show{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.show .copy p{color:var(--soft);margin-top:12px}
-.frame{position:relative;border-radius:18px;background:var(--tint);border:1px solid var(--line);padding:clamp(16px,3vw,40px);display:grid;place-items:center;min-height:clamp(320px,36vw,500px);overflow:hidden}
-.frame>*{grid-area:1/1;transition:opacity .45s ease,transform .45s ease}
-.frame [hidden]{display:block!important;opacity:0;transform:translateY(14px) scale(.985);pointer-events:none}
-.frame .phone{position:relative;right:auto;width:min(250px,60%)}
-.frame .window{width:100%}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:48px}
-.trio p{color:var(--soft);margin-top:8px;font-size:16px}
-.trio svg{width:28px;height:28px;color:var(--blue);margin-bottom:14px}
-.get{background:var(--tint);border-top:1px solid var(--line)}
-.rows{margin-top:36px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.row b{font-weight:600}
-.row span{display:block;color:var(--soft);font-size:15px}
-.row.is-you{background:color-mix(in srgb,var(--blue) 7%,transparent);margin-inline:-16px;padding-inline:16px;border-radius:12px;border-bottom-color:transparent}
-.row.is-you .btn{background:var(--blue);color:#fff;border-color:transparent}
-.row em{font-style:normal}
-.row em:not(:empty)::before{content:"· "}
-.rows+.small a{font-weight:500}
-.row .btn{height:40px;font-size:15px}
-.ghost{border:1px solid var(--line);color:var(--ink)}
-.ghost:hover{border-color:var(--soft)}
-footer{padding-block:40px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media(max-width:900px){.hero-top,.split,.show{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}}
-@media(max-width:600px){.stage{padding-bottom:22%}.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{padding:18px 0;border-left:0}.facts div+div{border-top:1px solid var(--line)}.phone{width:34%;right:2%}.bar{height:22px}.bar i{width:8px;height:8px}.row{grid-template-columns:minmax(0,1fr)}.row .btn{justify-self:start}}
-@media(prefers-reduced-motion:reduce){.tall img{animation:none}.frame>*{transition:none}.window,.phone{transform:none!important}}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;background:var(--blue);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px #4b84ff26}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.quiet{color:#8fb1ff;text-decoration:none;font-weight:500}.quiet:hover{text-decoration:underline}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body data-app="nimbus">
+
+<style>
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Inter Tight",sans-serif;text-decoration:none}
+.logo img{width:30px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft)}nav .links a:hover{color:var(--ink)}
+nav .btn{height:38px;padding:0 16px;font-size:14px}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+</style>
 <nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Nimbus home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6df6"/><path d="M10.5 22h11a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 9.6 15.1 3.5 3.5 0 0 0 10.5 22Z" fill="#fff"/><path d="M16 13.5v6M13.5 16l2.5-2.5 2.5 2.5" stroke="#2f6df6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Nimbus</a>
-  <div class="links"><a href="#photos">Photos</a><a href="#drive">Drive</a><a href="#private">Privacy</a><a href="#get">Download</a></div>
-  <a class="btn primary" data-dl="auto" href="https://github.com/sadirhossain0/nimbus/releases/latest">Download</a>
+  <a class="logo" href="#top"><img src="assets/nimbus-icon.svg" alt="">Nimbus</a>
+  <div class="links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#get">Download</a></div>
+  <a class="btn" data-dl="auto" href="https://github.com/sadirhossain0/nimbus/releases/latest">Download</a>
 </div></nav>
 
+<style>
+.hero{text-align:center;padding-top:clamp(40px,7vw,88px);position:relative}
+.hero h1{font-size:clamp(42px,7vw,90px);font-weight:800;max-width:12ch;margin-inline:auto}
+.hero h1 span{background:linear-gradient(90deg,#fff,#9dbaff,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.hero .lede{max-width:56ch;margin:22px auto 0;color:var(--soft)}
+.ctas{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+.scene{position:relative;height:clamp(300px,40vw,460px);margin-top:clamp(24px,4vw,48px)}
+.scene .glow{position:absolute;left:50%;top:22%;width:min(70vw,620px);aspect-ratio:2/1;translate:-50% -30%;background:radial-gradient(closest-side,#3b6cff55,transparent);filter:blur(10px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;scale:.92}}
+.bigcloud{position:absolute;left:50%;top:6%;width:min(58vw,440px);translate:-50% 0;filter:drop-shadow(0 20px 60px #2f6df680)}
+.bigcloud.pulse{animation:pulse .5s ease-out}
+@keyframes pulse{40%{scale:1.04}}
+.fly{position:absolute;bottom:0;width:clamp(40px,5vw,58px);animation:rise var(--d) cubic-bezier(.45,0,.3,1) infinite;animation-delay:var(--dl);opacity:0}
+@keyframes rise{0%{transform:translate(0,0) rotate(var(--r));opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translate(var(--x),calc(clamp(-240px,-30vw,-200px))) rotate(0) scale(.3);opacity:0}}
+.fly figcaption{font-size:12px;color:var(--soft);text-align:center}
+.fly svg{display:block;width:100%}
+</style>
 <header class="hero" id="top"><div class="wrap">
-  <div class="hero-top">
-    <h1>Your whole drive, inside your Telegram.</h1>
-    <div>
-      <p class="lede">Nimbus keeps your files in a private channel on your own Telegram account and gives you a real drive around them: folders, a photo timeline, search and a locked vault.</p>
-      <div class="ctas"><a class="btn primary" data-dl="auto" href="https://github.com/sadirhossain0/nimbus/releases/latest"><span data-label>Download Nimbus</span></a><a class="quiet" href="https://sadirhossain0.github.io/nimbus/">Open in your browser →</a></div>
-      <p class="small"><span data-note>Free for Android, Windows, Mac, Linux and the web.</span> <a href="#" class="quiet" data-alt hidden></a></p>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="window" id="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/n-desk.webp" width="1600" height="1000" alt="Nimbus on a computer: folders for Backups, Camera, Documents, Music, Trips and Work, with recent photos below"></div>
-    <div class="phone" id="ph"><div class="screen"><img src="assets/n-home.webp" width="480" height="1039" alt="Nimbus on a phone: storage used, suggested photos and folders"></div></div>
+  <h1><span>Your whole drive, inside your Telegram.</span></h1>
+  <p class="lede">Nimbus keeps your files in a private channel on your own Telegram account and gives you a real drive around them: folders, a photo timeline, search and a locked vault.</p>
+  <div class="ctas"><a class="btn" data-dl="auto" href="https://github.com/sadirhossain0/nimbus/releases/latest"><span data-label>Download Nimbus</span></a><a class="quiet" href="https://sadirhossain0.github.io/nimbus/">Open in your browser →</a></div>
+  <p class="small"><span data-note>Free for Android, Windows, Mac, Linux and the web.</span> <a href="#" class="quiet" data-alt hidden></a></p>
+  <div class="scene" aria-hidden="true">
+    <div class="glow"></div>
+    <div id="flyers"></div>
+    <svg class="bigcloud" id="cloud" viewBox="0 0 300 170"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2ff"/><stop offset="1" stop-color="#a9c3ff"/></linearGradient></defs><path d="M70 160h170a55 55 0 0 0 8-109.5A82 82 0 0 0 92 40a62 62 0 0 0-22 120z" fill="url(#cg)"/><path d="M150 70v58m0-58-22 22m22-22 22 22" stroke="#2f5fd6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </div>
 </div></header>
 
-<section class="wrap"><div class="facts">
-  <div><b>No storage cap</b><span>Telegram doesn't limit how much you keep, so neither does Nimbus.</span></div>
-  <div><b>Up to 2 GB a file</b><span>4 GB with Telegram Premium. Big videos and backups fit.</span></div>
-  <div><b>Your account only</b><span>Files sit in a private channel nobody else can open.</span></div>
-</div></section>
+<style>
+#features{padding-block:clamp(64px,8vw,112px)}
+.sec-h{font-size:clamp(34px,4.6vw,58px);max-width:16ch}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;margin-top:40px}
+.cell{position:relative;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:28px;overflow:hidden;isolation:isolate}
+.cell::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#4b84ff22,transparent 60%);opacity:0;transition:opacity .3s}
+.cell:hover::before{opacity:1}
+.cell h3{font-size:22px;margin-bottom:8px}.cell p{color:var(--soft);font-size:16px;max-width:42ch}
+.c-photos{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column}
+.c-photos .peek{margin-top:auto;align-self:center;width:min(240px,70%);aspect-ratio:480/700;border-radius:30px 30px 0 0;padding:8px 8px 0;background:#000;overflow:hidden;translate:0 28px}
+.c-photos .peek img{width:100%;border-radius:22px 22px 0 0;animation:scrollshot 18s ease-in-out infinite alternate}
+@keyframes scrollshot{to{transform:translateY(-62%)}}
+.c-cap,.c-size{grid-column:span 3}
+.num{font:800 clamp(48px,6vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin-bottom:14px;background:linear-gradient(#fff,#7ea2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c-vault,.c-search,.c-share{grid-column:span 2}
+.lock{width:46px;height:46px;margin-bottom:16px;stroke:#8fb1ff;fill:none;stroke-width:1.8;stroke-linecap:round}
+.lock .shackle{transition:transform .5s cubic-bezier(.5,1.8,.5,1);transform:translateY(-5px)}
+.c-vault.in .shackle{transform:none}
+.scram{font:500 14px "JetBrains Mono",monospace;color:#8fb1ff;background:#ffffff08;border-radius:10px;padding:10px 12px;margin-top:16px;white-space:nowrap;overflow:hidden}
+.box{display:flex;align-items:center;gap:10px;height:46px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff14;padding:0 14px;margin-bottom:18px;font-size:15px}
+.box svg{width:18px;stroke:var(--soft);fill:none;stroke-width:2}
+.box kbd{margin-left:auto;font:500 12px Inter;color:var(--soft);border:1px solid #ffffff22;border-radius:6px;padding:2px 6px}
+.caret{width:2px;height:18px;background:var(--blue);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.faces{display:flex;margin-bottom:18px}
+.faces i{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);margin-left:-12px;transform:translateX(30px);opacity:0;transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.faces i:first-child{margin-left:0}
+.c-share.in .faces i{transform:none;opacity:1}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.c-photos,.c-cap,.c-size,.c-vault,.c-search,.c-share{grid-column:span 2;grid-row:auto}.c-photos .peek{width:200px}}
+</style>
+<section class="wrap" id="features">
+  <h2 class="sec-h reveal">A real drive, not a chat.</h2>
+  <div class="bento" id="bento">
+    <div class="cell c-photos reveal"><h3>Every photo, in the order you took it.</h3><p>Back up your camera and Nimbus lays the pictures out by day, like the gallery on your phone. New photos go up on their own, Places puts them on a map, and videos stream from Telegram with no full download first.</p><div class="peek"><img src="assets/n-media.webp" width="480" height="2849" alt="The Media tab: photos grouped by day"></div></div>
+    <div class="cell c-cap reveal"><div class="num">∞</div><h3>No storage cap</h3><p>Telegram doesn't limit how much you keep, so neither does Nimbus.</p></div>
+    <div class="cell c-size reveal"><div class="num">2 GB</div><h3>Up to 2 GB a file</h3><p>4 GB with Telegram Premium. Big videos and backups fit. Files sit in a private channel only your account can open.</p></div>
+    <div class="cell c-vault reveal"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/></svg><h3>A private vault</h3><p>Encrypted on your device before upload. Without your password it's unreadable, even in Telegram.</p><div class="scram" id="scram" aria-hidden="true">passport-scan.pdf</div></div>
+    <div class="cell c-search reveal"><div class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span id="typed"></span><span class="caret"></span><kbd>Ctrl K</kbd></div><h3>Search everything</h3><p>Files, folders, tags, notes and even settings from one box.</p></div>
+    <div class="cell c-share reveal"><div class="faces" aria-hidden="true"><i style="background:#ef4b5c"></i><i style="background:#f5b532;transition-delay:.1s"></i><i style="background:#22b8cf;transition-delay:.2s"></i><i style="background:#9a5cf5;transition-delay:.3s"></i></div><h3>Shared spaces</h3><p>Make a space for a trip or a project and invite people. Each keeps their own drive.</p></div>
+  </div>
+</section>
 
-<section class="night band" id="photos"><div class="wrap split">
-  <div>
-    <h2>Every photo, in the order you took it.</h2>
-    <p class="lede" style="margin-top:20px">Back up your camera and Nimbus lays the pictures out by day, like the gallery on your phone, from today back to your oldest shot.</p>
-    <ul class="list">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Camera backup</b><span>New photos and videos go up on their own.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Places</b><span>See your photos on a map of where you took them.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Videos that play straight away</b><span>They stream from Telegram, no full download first.</span></div></li>
-    </ul>
+<style>
+#screens{padding-bottom:clamp(64px,8vw,112px)}
+.strip-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s}
+.arrows button:hover{background:#1a2238}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:none;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.slide img{display:block;height:clamp(300px,42vw,480px);width:auto;max-width:none}
+.slide figcaption{padding:16px 20px;color:var(--soft);font-size:15px}
+.slide figcaption b{color:var(--ink);display:block;font-size:17px}
+figure{margin:0}
+</style>
+<section class="wrap" id="screens">
+  <div class="strip-h reveal"><h2 class="sec-h">Folders you'd recognise.</h2><div class="arrows"><button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Nimbus screens">
+    <figure class="slide"><img src="assets/n-desk.webp" width="1600" height="1000" alt="Nimbus on a computer" loading="lazy"><figcaption><b>On a computer</b>Folders up top, recent photos below, details on the right.</figcaption></figure>
+    <figure class="slide"><img src="assets/n-files.webp" width="480" height="1039" alt="The Files tab" loading="lazy"><figcaption><b>Files</b>Sort by name, size or date.</figcaption></figure>
+    <figure class="slide"><img src="assets/n-home.webp" width="480" height="1039" alt="The Home tab" loading="lazy"><figcaption><b>Home</b>Storage used and suggestions.</figcaption></figure>
   </div>
-  <div class="phone tall"><div class="screen"><img src="assets/n-media.webp" width="480" height="2849" alt="The Media tab: photos grouped by day, from December back to November"></div></div>
-</div></section>
+</section>
 
-<section class="band" id="drive"><div class="wrap">
-  <div class="tour-head">
-    <h2>A real drive, not a chat.</h2>
-    <div class="tabs" role="tablist" aria-label="Nimbus screens">
-      <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">Folders</button>
-      <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Home</button>
-      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Computer</button>
-    </div>
-  </div>
-  <div class="show">
-    <div class="copy" aria-live="polite"><h3 id="cap-h">Folders you'd recognise</h3><p id="cap-p">Make folders, move things between them, sort by name, size or date. Each folder shows what's in it and how much space it takes.</p></div>
-    <div class="frame">
-      <div class="phone" id="p0" role="tabpanel" aria-labelledby="t0"><div class="screen"><img src="assets/n-files.webp" width="480" height="1039" alt="The Files tab: folders with item counts and filters for photos, videos, audio and documents"></div></div>
-      <div class="phone" id="p1" role="tabpanel" aria-labelledby="t1" hidden><div class="screen"><img src="assets/n-home.webp" width="480" height="1039" alt="The Home tab"></div></div>
-      <div class="window" id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="bar"><i></i><i></i><i></i></div><img src="assets/n-desk.webp" width="1600" height="1000" alt="Nimbus on a computer" loading="lazy"></div>
-    </div>
-  </div>
-  <div class="trio" id="private">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>A private vault</h3><p>Files in the vault are encrypted on your device before they're uploaded. Without your password they're unreadable, even in Telegram.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><h3>Search everything</h3><p>Files, folders, tags, notes and even settings from one box. Ctrl K on a computer.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M14 15c2.4-.3 4.4.9 5 4"/></svg><h3>Shared spaces</h3><p>Make a space for a trip or a project and invite people. Everyone adds to it; each keeps their own drive.</p></div>
-  </div>
-</div></section>
-
-<section class="get band" id="get"><div class="wrap">
-  <h2>Get Nimbus</h2>
-  <p class="lede" style="margin-top:16px">Sign in with your Telegram account on each device. Your files are already there.</p>
+<style>
+.get{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+.get .lede{color:var(--soft);margin-top:14px}
+.rows{margin-top:36px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap;transition:padding .3s,background .3s}
+.row:hover{padding-inline:16px;background:#ffffff05}
+.row b{display:block;font-size:18px}.row span{color:var(--soft);font-size:15px}
+.row.is-you b::after{content:"  · this device";color:#8fb1ff;font-weight:500;font-size:14px}
+.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff33;height:44px}
+.ghost:hover{background:var(--blue);box-shadow:none}
+footer{padding-block:32px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="get" id="get"><div class="wrap">
+  <h2 class="sec-h reveal">Get Nimbus</h2>
+  <p class="lede reveal">Sign in with your Telegram account on each device. Your files are already there.</p>
   <div class="rows">
-    <div class="row" data-os="android"><div><b>Android</b><span>Phones and tablets, Android 8 and newer <em data-size="android"></em></span></div><a class="btn ghost" data-dl="android" href="#">Download APK</a></div>
-    <div class="row" data-os="windows"><div><b>Windows</b><span>Windows 10 and 11, installs and updates itself <em data-size="windows"></em></span></div><a class="btn ghost" data-dl="windows" href="#">Download</a></div>
-    <div class="row" data-os="mac"><div><b>Mac</b><span>Apple silicon <em data-size="mac"></em> · <a class="quiet" data-dl="mac-intel" href="#">Intel Mac</a></span></div><a class="btn ghost" data-dl="mac" href="#">Download</a></div>
-    <div class="row" data-os="linux"><div><b>Linux</b><span>AppImage for any distribution, .deb on the releases page <em data-size="linux"></em></span></div><a class="btn ghost" data-dl="linux" href="#">Download</a></div>
-    <div class="row" data-os="web"><div><b>Web</b><span>Any modern browser, nothing to install <em data-size="web"></em></span></div><a class="btn ghost" data-dl="web" href="#">Open</a></div>
+    <div class="row reveal" data-os="android"><div><b>Android</b><span>Phones and tablets, Android 8 and newer <em data-size="android"></em></span></div><a class="btn ghost" data-dl="android" href="#">Download APK</a></div>
+    <div class="row reveal" data-os="windows"><div><b>Windows</b><span>Windows 10 and 11, installs and updates itself <em data-size="windows"></em></span></div><a class="btn ghost" data-dl="windows" href="#">Download</a></div>
+    <div class="row reveal" data-os="mac"><div><b>Mac</b><span>Apple silicon <em data-size="mac"></em> · <a class="quiet" data-dl="mac-intel" href="#">Intel Mac</a></span></div><a class="btn ghost" data-dl="mac" href="#">Download</a></div>
+    <div class="row reveal" data-os="linux"><div><b>Linux</b><span>AppImage for any distribution, .deb on the releases page <em data-size="linux"></em></span></div><a class="btn ghost" data-dl="linux" href="#">Download</a></div>
+    <div class="row reveal" data-os="web"><div><b>Web</b><span>Any modern browser, nothing to install <em data-size="web"></em></span></div><a class="btn ghost" data-dl="web" href="#">Open</a></div>
   </div>
   <p class="small">Latest version: <span data-ver>see GitHub</span>. Every file is on the <a class="quiet" href="https://github.com/sadirhossain0/nimbus/releases">releases page</a>.</p>
 </div></section>
-
 <footer><div class="wrap"><span>Nimbus isn't made by or affiliated with Telegram.</span><span><a href="https://github.com/sadirhossain0/nimbus">Source and releases on GitHub</a> · <a href="https://sadirhossain0.github.io/tv/">Nimbus TV</a></span></div></footer>
 
+<script src="download.js"></script>
 <script>
 {
-const tabs = [...document.querySelectorAll(".tab")];
-const caps = [
-  ["Folders you'd recognise", "Make folders, move things between them, sort by name, size or date. Each folder shows what's in it and how much space it takes."],
-  ["Home shows what's new", "How much you've stored, the photos you just added and your folders, all on one screen."],
-  ["The same drive on your computer", "A full desktop app with a sidebar, drag and drop, a details panel and keyboard shortcuts. Windows, Mac and Linux."],
-];
-const pick = (i, focus) => {
-  tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; document.getElementById("p" + j).hidden = j !== i; });
-  document.getElementById("cap-h").textContent = caps[i][0];
-  document.getElementById("cap-p").textContent = caps[i][1];
-  if (focus) tabs[i].focus();
-};
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pick(i));
-  t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") pick((i + 1) % 3, true); if (e.key === "ArrowLeft") pick((i + 2) % 3, true); });
-});
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const stage = document.getElementById("stage"), win = document.getElementById("win"), ph = document.getElementById("ph");
-const tilt = () => {
-  const r = stage.getBoundingClientRect();
-  const t = Math.min(1, Math.max(0, 1 - r.top / (innerHeight * 0.9)));
-  win.style.transform = `rotateX(${(1 - t) * 14}deg) scale(${0.94 + t * 0.06})`;
-  ph.style.transform = `translateY(${(1 - t) * 24}px)`;
-};
-if (!calm) { let q = 0; addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(() => { q = 0; tilt(); }); }, { passive: true }); addEventListener("resize", tilt); tilt(); }
+  // folders that float up into the cloud
+  const F = [['Camera','#9a5cf5'],['Trips','#e85d9c'],['Work','#3b82f6'],['Backups','#ef4b5c'],['Music','#22b8cf'],['Documents','#f5b532']];
+  const svg = c => `<svg viewBox="0 0 48 38"><path d="M2 8a4 4 0 0 1 4-4h12l4 4h20a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="${c}"/><path d="M2 14h44v18a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#fff" opacity=".2"/></svg>`;
+  const lefts = [8, 22, 36, 58, 72, 86];
+  document.getElementById('flyers').innerHTML = F.map(([n, c], i) => {
+    const x = (50 - lefts[i]) * 0.9;
+    return `<figure class="fly" style="left:${lefts[i]}%;--d:${5 + (i % 3)}s;--dl:${i * 0.9}s;--r:${i % 2 ? 10 : -10}deg;--x:${x}vw">${svg(c)}<figcaption>${n}</figcaption></figure>`;
+  }).join('');
+  const cloud = document.getElementById('cloud');
+  document.querySelectorAll('.fly').forEach(f => f.addEventListener('animationiteration', () => {
+    cloud.classList.remove('pulse'); void cloud.offsetWidth; cloud.classList.add('pulse');
+  }));
+
+  // reveal on scroll, staggered within each parent
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sib = [...e.target.parentElement.children].filter(n => n.classList.contains('reveal'));
+    e.target.style.transitionDelay = (sib.indexOf(e.target) % 6) * 80 + 'ms';
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // pointer spotlight on bento cells
+  document.querySelectorAll('.cell').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+
+  // vault: scramble a file name into noise and back
+  const scram = document.getElementById('scram'), names = ['passport-scan.pdf', 'tax-return-2025.pdf', 'house-keys.jpg'], glyphs = '█▓▒░#%&@$*+=?';
+  let ni = 0;
+  function scramble() {
+    const word = names[ni++ % names.length]; let t = 0;
+    const id = setInterval(() => {
+      t++;
+      scram.textContent = [...word].map((ch, i) => t < 14 ? (i < t ? glyphs[(Math.random() * glyphs.length) | 0] : ch) : (i < t - 14 ? word[i] : glyphs[(Math.random() * glyphs.length) | 0])).join('');
+      if (t > 14 + word.length) { clearInterval(id); scram.textContent = word; setTimeout(scramble, 1800); }
+    }, 45);
+  }
+  if (!still) setTimeout(scramble, 1200);
+
+  // search: type a few queries
+  const typed = document.getElementById('typed'), Q = ['trips 2024', 'invoice', '#receipts', 'dark mode'];
+  let qi = 0;
+  function type() {
+    const q = Q[qi++ % Q.length]; let i = 0;
+    const add = setInterval(() => {
+      typed.textContent = q.slice(0, ++i);
+      if (i === q.length) { clearInterval(add); setTimeout(() => { const del = setInterval(() => { typed.textContent = q.slice(0, --i); if (!i) { clearInterval(del); setTimeout(type, 300); } }, 40); }, 1500); }
+    }, 90);
+  }
+  still ? (typed.textContent = Q[0]) : type();
+
+  // screen strip arrows
+  const strip = document.getElementById('strip');
+  const step = d => { const s = strip.querySelector('.slide'); strip.scrollBy({ left: d * (s.offsetWidth + 20), behavior: 'smooth' }); };
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 }
 </script>
-<script src="download.js"></script>
 </body>
 </html>
